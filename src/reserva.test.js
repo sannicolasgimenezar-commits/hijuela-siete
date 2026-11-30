@@ -11,7 +11,7 @@ describe('validarReserva', () => {
   it('rechaza un correo incompleto', () => expect(errores({ email: 'ana@ejemplo' })).toHaveProperty('email'))
   it('no permite reservar para hoy', () => expect(errores({ fecha: '2026-11-30' })).toHaveProperty('fecha'))
   it('no permite fechas pasadas', () => expect(errores({ fecha: '2026-11-01' })).toHaveProperty('fecha'))
-  it('rechaza los lunes', () => expect(errores({ fecha: '2026-12-07' })).toHaveProperty('fecha'))
+  it('rechaza los lunes', () => expect(errores({ fecha: '2026-12-07' })).toHaveProperty('fecha', 'fechaLunes'))
   it.each(['0', '11', '2.5', ''])('rechaza "%s" personas', (personas) =>
     expect(errores({ personas })).toHaveProperty('personas'))
 })

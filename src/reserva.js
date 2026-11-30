@@ -8,21 +8,22 @@ export function aFechaLocal(fecha) {
   return `${fecha.getFullYear()}-${mes}-${dia}`
 }
 
+// Devuelve códigos de error; el texto de cada idioma está en textos.js.
 export function validarReserva(datos, hoy = new Date()) {
   const errores = {}
   const personas = Number(datos.personas)
 
-  if (!datos.nombre.trim()) errores.nombre = 'Escribí tu nombre.'
+  if (!datos.nombre.trim()) errores.nombre = 'nombre'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.email.trim()))
-    errores.email = 'Revisá el correo, por ejemplo nombre@dominio.com.'
+    errores.email = 'email'
 
-  if (!datos.fecha) errores.fecha = 'Elegí una fecha.'
-  else if (datos.fecha <= aFechaLocal(hoy)) errores.fecha = 'Elegí un día a partir de mañana.'
+  if (!datos.fecha) errores.fecha = 'fechaVacia'
+  else if (datos.fecha <= aFechaLocal(hoy)) errores.fecha = 'fechaPasada'
   else if (new Date(`${datos.fecha}T12:00`).getDay() === 1)
-    errores.fecha = 'Los lunes está cerrado. Probá otro día.'
+    errores.fecha = 'fechaLunes'
 
   if (!Number.isInteger(personas) || personas < 1 || personas > MAXIMO_PERSONAS)
-    errores.personas = `Indicá entre 1 y ${MAXIMO_PERSONAS} personas.`
+    errores.personas = 'personas'
 
   return errores
 }

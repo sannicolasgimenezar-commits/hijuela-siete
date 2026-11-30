@@ -15,14 +15,19 @@ function Campo({ id, etiqueta, error, ...props }) {
   )
 }
 
-export default function Reserva({ turno, alElegirTurno }) {
+export default function Reserva({ t, turno, alElegirTurno }) {
   const [datos, setDatos] = useState(inicial)
   const [errores, setErrores] = useState({})
+  // Se guardan datos y no frases: así la confirmación cambia junto con el idioma.
   const [confirmada, setConfirmada] = useState(null)
 
+  const textos = t.reserva
   const visita = visitas.find((v) => v.id === turno)
   const manana = new Date()
   manana.setDate(manana.getDate() + 1)
+  const elegida = confirmada && visitas.find((v) => v.id === confirmada.turno)
+  // Si después se elige otra visita, la confirmación anterior deja de mostrarse.
+  const vigente = confirmada?.turno === turno
 
   function cambiar(evento) {
     const { name, value } = evento.target
@@ -39,35 +44,51 @@ export default function Reserva({ turno, alElegirTurno }) {
       evento.target.elements[primero].focus()
       return
     }
-    setConfirmada({ ...datos, visita })
+    setConfirmada({ ...datos, turno })
   }
 
-  const campo = (id) => ({ id, value: datos[id], onChange: cambiar, error: errores[id] })
+  const campo = (id) => ({
+    id,
+    etiqueta: textos.campos[id],
+    value: datos[id],
+    onChange: cambiar,
+    error: textos.errores[errores[id]],
+  })
 
   return (
-    <section id="reserva" className="seccion reserva">
-      <h2>Reservar una visita</h2>
-      <form onSubmit={enviar} noValidate>
-        <div className="campo">
-          <label htmlFor="turno">Visita</label>
-          <select id="turno" value={turno} onChange={(e) => { alElegirTurno(e.target.value); setConfirmada(null) }}>
-            {visitas.map((v) => <option key={v.id} value={v.id}>{v.hora} · {v.nombre}</option>)}
-          </select>
+    <section id="reserva" className="reserva">
+      <div className="resumen">
+        <h2>{textos.titulo}</h2>
+        <div aria-live="polite">
+          <p className="resumen-hora">{visita.hora}</p>
+          <h3>{t.visitas.lista[visita.id].nombre}</h3>
+          <p>{t.visitas.lista[visita.id].detalle}</p>
+          <p>{pesos(visita.precio, t.locale)} {t.visitas.porPersona}</p>
         </div>
-        <Campo {...campo('nombre')} etiqueta="Nombre" autoComplete="name" />
-        <Campo {...campo('email')} etiqueta="Correo" type="email" autoComplete="email" />
-        <Campo {...campo('fecha')} etiqueta="Fecha" type="date" min={aFechaLocal(manana)} />
-        <Campo {...campo('personas')} etiqueta="Personas" type="number" min="1" max={MAXIMO_PERSONAS} />
-        <button type="submit" className="boton">Confirmar reserva</button>
-      </form>
-      <div role="status">
-        {confirmada && (
-          <p className="confirmacion">
-            Listo, {confirmada.nombre.trim()}. {confirmada.visita.nombre} para {confirmada.personas},
-            total {pesos.format(confirmada.visita.precio * Number(confirmada.personas))}.
-            Es una demostración: no se envió ni se guardó ningún dato.
-          </p>
-        )}
+      </div>
+      <div className="reserva-formulario">
+        <form onSubmit={enviar} noValidate>
+          <div className="campo ancho">
+            <label htmlFor="turno">{textos.campos.turno}</label>
+            <select id="turno" value={turno} onChange={(e) => { alElegirTurno(e.target.value); setConfirmada(null) }}>
+              {visitas.map((v) => <option key={v.id} value={v.id}>{v.hora} · {t.visitas.lista[v.id].nombre}</option>)}
+            </select>
+          </div>
+          <Campo {...campo('nombre')} autoComplete="name" />
+          <Campo {...campo('email')} type="email" autoComplete="email" />
+          <Campo {...campo('fecha')} type="date" min={aFechaLocal(manana)} />
+          <Campo {...campo('personas')} type="number" min="1" max={MAXIMO_PERSONAS} />
+          <button type="submit" className="boton">{textos.boton}</button>
+        </form>
+        <div role="status">
+          {vigente && (
+            <p className="confirmacion">
+              {textos.listo}, {confirmada.nombre.trim()}. {t.visitas.lista[elegida.id].nombre}.{' '}
+              {textos.cantidad}: {confirmada.personas}. {textos.total}:{' '}
+              {pesos(elegida.precio * Number(confirmada.personas), t.locale)}. {textos.demo}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   )

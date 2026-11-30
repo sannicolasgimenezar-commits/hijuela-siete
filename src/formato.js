@@ -1,5 +1,3 @@
-export const pesos = new Intl.NumberFormat('es-AR', {
-  style: 'currency',
-  currency: 'ARS',
-  maximumFractionDigits: 0,
-})
+// Siempre en pesos argentinos, escritos según el idioma elegido.
+export const pesos = (valor, locale) =>
+  new Intl.NumberFormat(locale, { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(valor)

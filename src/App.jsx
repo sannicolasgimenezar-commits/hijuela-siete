@@ -1,51 +1,91 @@
-import { useState } from 'react'
-import Finca from './Finca.jsx'
+import { useEffect, useRef, useState } from 'react'
+import ControlEdad from './ControlEdad.jsx'
+import Inicio from './paginas/Inicio.jsx'
+import Historia from './paginas/Historia.jsx'
+import Ubicacion from './paginas/Ubicacion.jsx'
+import Menu from './paginas/Menu.jsx'
 import Vinos from './Vinos.jsx'
+import Visitas from './Visitas.jsx'
 import Reserva from './Reserva.jsx'
+import SelectorIdioma from './SelectorIdioma.jsx'
 import { visitas } from './datos.js'
-import { pesos } from './formato.js'
+import { textos } from './textos.js'
+import { elegirIdioma, guardarIdioma, leerIdioma } from './idioma.js'
+import { recordarConfirmacion, yaConfirmo } from './edad.js'
+import { enlace, rutas, useRuta } from './rutas.js'
 
 export default function App() {
+  const ruta = useRuta()
+  const [mayor, setMayor] = useState(yaConfirmo)
   const [turno, setTurno] = useState(visitas[0].id)
+  const [idioma, setIdioma] = useState(() => elegirIdioma(leerIdioma(), navigator.languages))
+  const principal = useRef(null)
+  const rutaAnterior = useRef(ruta)
+  const t = textos[idioma]
+
+  // El idioma y la página también se reflejan fuera de React: lectores de pantalla y pestaña.
+  useEffect(() => {
+    document.documentElement.lang = t.locale
+    document.title = ruta === 'inicio' ? t.titulo : `${t.nav[ruta]} | Hijuela Siete`
+    document.querySelector('meta[name="description"]').content = t.descripcion
+  }, [t, ruta])
+
+  // Al cambiar de página: volver arriba y mover el foco al contenido nuevo.
+  useEffect(() => {
+    if (rutaAnterior.current === ruta) return
+    rutaAnterior.current = ruta
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    principal.current?.focus({ preventScroll: true })
+  }, [ruta])
+
+  function cambiarIdioma(nuevo) {
+    setIdioma(nuevo)
+    guardarIdioma(nuevo)
+  }
+
+  function confirmarEdad() {
+    recordarConfirmacion()
+    setMayor(true)
+  }
+
+  if (!mayor) {
+    return <ControlEdad t={t} idioma={idioma} alCambiarIdioma={cambiarIdioma} alConfirmar={confirmarEdad} />
+  }
+
+  const menu = rutas.map((nombre) => (
+    <a key={nombre} href={enlace(nombre)} aria-current={ruta === nombre ? 'page' : undefined}>{t.nav[nombre]}</a>
+  ))
 
   return (
     <>
-      <header className="portada">
-        <div className="portada-texto">
-          <nav aria-label="Principal">
-            <a href="#vinos">Vinos</a>
-            <a href="#visitas">Visitas</a>
-            <a href="#reserva">Reservar</a>
-          </nav>
-          <h1>Hijuela Siete</h1>
-          <p>Vinos de una finca chica en Mendoza, regada por turno con agua de deshielo.</p>
-          <a className="boton" href="#reserva">Reservar una visita</a>
-        </div>
-        <Finca />
+      {/* Es un botón: un enlace con "#" cambiaría de página. */}
+      <button type="button" className="saltar" onClick={() => principal.current.focus()}>{t.saltar}</button>
+      <header className="barra">
+        <a className="marca" href={enlace('inicio')}>Hijuela Siete</a>
+        <nav aria-label={t.nav.etiqueta}>{menu}</nav>
+        <SelectorIdioma idioma={idioma} alCambiar={cambiarIdioma} etiqueta={t.idioma} />
       </header>
-      <main>
-        <Vinos />
-        <section id="visitas" className="seccion visitas">
-          <h2>Un día en la finca</h2>
-          <p>Abierto de martes a domingo.</p>
-          <ol>
-            {visitas.map((v) => (
-              <li key={v.id}>
-                <time>{v.hora}</time>
-                <div>
-                  <h3>{v.nombre}</h3>
-                  <p>{v.detalle} {pesos.format(v.precio)} por persona.</p>
-                  <a href="#reserva" onClick={() => setTurno(v.id)}>Elegir esta visita</a>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <Reserva turno={turno} alElegirTurno={setTurno} />
+      <main ref={principal} tabIndex={-1}>
+        {ruta === 'inicio' && <Inicio t={t} />}
+        {ruta === 'historia' && <Historia t={t} />}
+        {ruta === 'vinos' && <Vinos t={t} />}
+        {ruta === 'menu' && <Menu t={t} />}
+        {ruta === 'visitas' && (
+          <>
+            <Visitas t={t} alElegirTurno={setTurno} />
+            <Reserva t={t} turno={turno} alElegirTurno={setTurno} />
+          </>
+        )}
+        {ruta === 'ubicacion' && <Ubicacion t={t} />}
       </main>
       <footer>
-        <p>Proyecto de práctica de Santiago Giménez. La bodega, los vinos y los precios son ficticios.</p>
-        <p>Beber con moderación. Prohibida su venta a menores de 18 años.</p>
+        <div className="pie-columnas">
+          <p className="marca">Hijuela Siete</p>
+          <nav aria-label={t.nav.etiqueta}>{menu}</nav>
+          <p>{t.ubicacion.direccion}<br />{t.ubicacion.horario}</p>
+        </div>
+        <p>{t.pie.ficticio}</p>
+        <p>{t.pie.legal}</p>
       </footer>
     </>
   )

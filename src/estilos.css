@@ -1,77 +1,194 @@
 :root {
-  --hoja: #1e3b2f;
-  --piedra: #e8ebe5;
-  --uva: #4b1f4f;
-  --agua: #5fb3bd;
-  --sol: #d6a11e;
-  font-family: 'Karla Variable', sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--hoja);
-  background: var(--piedra);
+  --corteza: #2f2c25;   /* tronco de la vid */
+  --olivo: #58603f;
+  --tierra: #7a5c43;
+  --caliza: #e6e4dc;    /* piedra del suelo */
+  --niebla: #f6f6f2;
+  --gris: #5f5d55;
+  --linea: #cfccc1;
+  --margen: max(1.25rem, calc((100% - 70rem) / 2));
+  font-family: 'Instrument Sans Variable', sans-serif;
+  line-height: 1.65;
+  color: var(--corteza);
+  background: var(--niebla);
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-h1, h2, h3 { font-family: 'Young Serif', serif; font-weight: 400; line-height: 1.15; margin: 0 0 .5rem; }
-h1 { font-size: clamp(3rem, 9vw, 6rem); }
-h2 { font-size: clamp(2rem, 5vw, 3rem); }
-h3 { font-size: 1.35rem; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 450; line-height: 1.1; letter-spacing: -.02em; margin: 0; }
+h1 { font-size: clamp(3.25rem, 9vw, 7rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+p { margin: .25rem 0; }
+a { color: inherit; text-underline-offset: .3em; }
+section { scroll-margin-top: 4.5rem; }
+:focus-visible { outline: 2px solid var(--tierra); outline-offset: 3px; }
 
-.portada { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
-.portada-texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2rem clamp(1.25rem, 5vw, 4rem); }
-.portada-texto p { max-width: 26rem; font-size: 1.25rem; }
-nav { display: flex; gap: 1.25rem; margin-bottom: auto; }
-.portada-texto h1 { margin-top: auto; }
-.portada-texto .boton { margin-bottom: auto; }
+.barra { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 2rem; padding: .9rem var(--margen); background: var(--niebla); }
+.marca { font-weight: 600; text-decoration: none; margin-right: auto; }
+.barra nav { display: flex; gap: 1.75rem; }
+.barra nav a { text-decoration: none; color: var(--gris); }
+.barra nav a:hover { color: var(--corteza); }
+.idiomas, .filtros { display: flex; flex-wrap: wrap; }
+.idiomas button, .filtros button { font: inherit; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--gris); cursor: pointer; }
+.idiomas button { font-size: .875rem; padding: .25rem .5rem; }
+.idiomas button[aria-pressed='true'], .filtros button[aria-pressed='true'] { color: var(--corteza); border-color: var(--corteza); }
 
-.finca { width: 100%; height: 100%; min-height: 20rem; }
-.finca-suelo { fill: var(--hoja); }
-.finca-hilera { stroke: #6f8f4e; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 2 19; }
-.finca-borde, .finca-agua, .finca-corriente { fill: none; }
-.finca-borde { stroke: var(--piedra); stroke-width: 34; }
-.finca-agua { stroke: var(--agua); stroke-width: 24; }
-.finca-corriente { stroke: #fff; stroke-width: 3; stroke-dasharray: 24 56; opacity: .65; animation: correr 4s linear infinite; }
-@keyframes correr { to { stroke-dashoffset: -80; } }
+.portada-texto { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: end; padding: clamp(4rem, 13vh, 9rem) var(--margen) 3.5rem; }
+.portada-texto p { font-size: 1.25rem; color: var(--gris); max-width: 28rem; margin-bottom: 1.75rem; }
+.finca { display: block; width: 100%; height: clamp(14rem, 45vh, 28rem); }
+.finca-suelo { fill: var(--olivo); }
+.finca-hilera { stroke: var(--caliza); stroke-width: 1; opacity: .35; }
+.finca-borde, .finca-agua { fill: none; }
+.finca-borde { stroke: var(--olivo); stroke-width: 24; }
+.finca-agua { stroke: var(--caliza); stroke-width: 4; }
 
-.boton { display: inline-block; border: 0; border-radius: 999px; background: var(--uva); color: #fff; font: inherit; font-weight: 700; text-decoration: none; padding: .8rem 1.5rem; cursor: pointer; }
-.seccion { padding: 4.5rem max(1.25rem, calc((100% - 64rem) / 2)); }
+.boton { display: inline-block; border: 1px solid var(--corteza); background: var(--corteza); color: var(--niebla); font: inherit; text-decoration: none; padding: .8rem 1.75rem; cursor: pointer; }
+.boton:hover { background: var(--olivo); border-color: var(--olivo); }
 
-.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 2rem; }
-.filtros button { font: inherit; border: 2px solid var(--hoja); background: none; color: inherit; border-radius: 999px; padding: .35rem 1.1rem; cursor: pointer; }
-.filtros button[aria-pressed='true'] { background: var(--hoja); color: var(--piedra); }
-.vinos { list-style: none; margin: 0; padding: 0; }
-.vino { display: grid; grid-template-columns: minmax(0, 14rem) 1fr auto; gap: 1.5rem; align-items: baseline; padding: 1.25rem 0 1.25rem 1.25rem; border-left: .6rem solid var(--uva); margin-bottom: .75rem; }
-.vino.blanco { border-color: var(--sol); }
-.vino.rosado { border-color: #d77486; }
-.vino h3, .vino p { margin: 0; }
+.catalogo, .visitas { padding: 6.5rem var(--margen); }
+.encabezado { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 3rem; }
+.filtros { gap: 1.5rem; }
+.filtros button { padding: .25rem 0; }
+.vinos, .visitas ol { list-style: none; margin: 0; padding: 0; }
+.vinos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; }
+.vino { display: flex; flex-direction: column; border-top: 1px solid var(--corteza); padding-top: 1.25rem; }
+.cepa { color: var(--tierra); margin-bottom: 1rem; }
+.suave { color: var(--gris); }
+.precio { margin-top: auto; padding-top: 1.5rem; font-variant-numeric: tabular-nums; }
 
-.visitas { background: var(--hoja); color: var(--piedra); }
-.visitas ol { list-style: none; padding: 0; margin: 2rem 0 0; }
-.visitas li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-bottom: 2rem; }
-.visitas time { font-family: 'Young Serif', serif; font-size: 2rem; color: var(--agua); line-height: 1.2; }
-.visitas p { margin: 0 0 .25rem; }
+.visitas { background: var(--caliza); }
+.visitas ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.visitas li { display: flex; flex-direction: column; border-top: 1px solid var(--corteza); padding-top: 1.25rem; }
+.visitas li > div { display: flex; flex-direction: column; flex: 1; }
+.visitas time { font-size: 2.5rem; line-height: 1; color: var(--tierra); font-variant-numeric: tabular-nums; margin-bottom: 1.5rem; }
+.visitas a { margin-top: auto; padding-top: 1.25rem; align-self: flex-start; }
 
-.reserva form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 40rem; margin-top: 1.5rem; }
-.reserva .campo:first-child, .reserva form .boton { grid-column: 1 / -1; }
-.reserva form .boton { justify-self: start; }
-.campo label { display: block; font-weight: 700; margin-bottom: .25rem; }
-.campo input, .campo select { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #7d8c84; border-radius: .4rem; padding: .65rem .75rem; }
-.campo input[aria-invalid='true'] { border: 2px solid #a32424; }
-.error { color: #a32424; margin: .25rem 0 0; font-size: .95rem; }
-.confirmacion { max-width: 40rem; background: #fff; border-left: .6rem solid var(--agua); padding: 1rem 1.25rem; }
-footer { background: var(--uva); color: #fff; padding: 2rem max(1.25rem, calc((100% - 64rem) / 2)); }
+.reserva { display: grid; grid-template-columns: 2fr 3fr; gap: 4rem; padding: 6.5rem var(--margen); }
+.resumen h2 { margin-bottom: 2.5rem; }
+.resumen > div { border-left: 3px solid var(--olivo); padding-left: 1.25rem; }
+.resumen-hora { font-size: 2.5rem; line-height: 1; color: var(--tierra); margin-bottom: .75rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+form .ancho, form .boton { grid-column: 1 / -1; }
+form .boton { justify-self: start; }
+.campo label { display: block; font-size: .875rem; color: var(--gris); }
+.campo input, .campo select { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 1px solid #85826f; border-radius: 0; padding: .55rem 0; }
+.campo input[aria-invalid='true'] { border-bottom: 2px solid #a3301f; }
+.error { color: #a3301f; font-size: .875rem; }
+.confirmacion { background: var(--caliza); padding: 1.25rem; margin-top: 1.5rem; }
+footer { background: var(--corteza); color: var(--caliza); font-size: .9rem; padding: 3rem var(--margen); }
+footer :focus-visible { outline-color: var(--caliza); }
 
+main { display: block; min-height: 60vh; }
+main:focus { outline: none; }
+.saltar { position: fixed; left: 1rem; top: -4rem; z-index: 3; font: inherit; background: var(--corteza); color: var(--niebla); border: 0; padding: .75rem 1rem; }
+.saltar:focus-visible { top: 1rem; }
+.barra nav a[aria-current='page'] { color: var(--corteza); text-decoration: underline; }
+.enlace { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.visitas .enlace { margin-top: auto; padding-top: 1.25rem; align-self: flex-start; }
+.catalogo h1, .visitas h1, .pagina h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.vinos h2, .visitas li h2 { font-size: 1.25rem; }
+.pagina { padding: 5.5rem var(--margen); }
+.bajada { font-size: 1.3rem; max-width: 40rem; color: var(--gris); margin: 1.25rem 0 3.5rem; }
+
+.accesos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.accesos section { display: flex; flex-direction: column; border-top: 1px solid var(--corteza); padding-top: 1.25rem; }
+.accesos p { margin: .75rem 0 1.5rem; }
+.accesos a { margin-top: auto; align-self: flex-start; }
+
+.hitos { list-style: none; margin: 0; padding: 0; }
+.hitos li { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; padding: 2.25rem 0; border-top: 1px solid var(--linea); }
+.hitos time { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; color: var(--tierra); font-variant-numeric: tabular-nums; }
+.hitos h2 { font-size: 1.5rem; }
+
+.ubicacion { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: start; }
+.mapa { display: block; width: 100%; height: auto; }
+.mapa-suelo { fill: var(--caliza); }
+.mapa-cerros { fill: var(--olivo); }
+.mapa-camino, .mapa-agua { fill: none; }
+.mapa-camino { stroke: var(--tierra); stroke-width: 4; }
+.mapa-agua { stroke: #8b9a96; stroke-width: 3; stroke-dasharray: 8 6; }
+.mapa-punto { fill: var(--corteza); }
+.mapa-halo { fill: none; stroke: var(--corteza); }
+.mapa text { fill: var(--corteza); font-size: 17px; }
+.mapa .mapa-marca { font-weight: 600; font-size: 20px; }
+.mapa .mapa-claro { fill: var(--niebla); }
+dl { margin: 0; }
+dl > div { border-top: 1px solid var(--corteza); padding: 1.25rem 0 1.5rem; }
+dt { font-weight: 600; }
+dd { margin: .35rem 0 0; color: var(--gris); }
+
+.pie-columnas { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 2rem; border-bottom: 1px solid #5c584c; padding-bottom: 2rem; margin-bottom: 1.5rem; }
+.pie-columnas p { margin: 0; }
+.pie-columnas .marca { font-size: 1.25rem; }
+.pie-columnas nav { display: flex; flex-direction: column; gap: .35rem; }
+.pie-columnas nav a { text-decoration: none; }
+.pie-columnas nav a:hover { text-decoration: underline; }
+
+.edad { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 1.5rem; background: var(--olivo); color: var(--niebla); text-align: center; }
+.edad .idiomas { align-self: flex-end; }
+.edad .idiomas button { color: var(--caliza); }
+.edad .idiomas button[aria-pressed='true'] { color: #fff; border-color: #fff; }
+.edad-caja { margin: auto; background: var(--niebla); color: var(--corteza); width: min(32rem, 100%); padding: 3rem 2rem; }
+.edad-caja h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 1.5rem 0 1rem; }
+.edad-caja h1:focus { outline: none; }
+.edad-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+.boton.secundario { background: transparent; color: var(--corteza); }
+.boton.secundario:hover { background: var(--caliza); border-color: var(--corteza); }
+.edad :focus-visible { outline-color: var(--caliza); }
+.edad-caja :focus-visible { outline-color: var(--tierra); }
+.edad-legal { font-size: .875rem; max-width: 36rem; }
+
+.accesos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.menu-encabezado { padding: 5.5rem var(--margen) 0; }
+.menu h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.menu .bajada { margin-bottom: 1rem; }
+.recorrido { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; padding: 0 var(--margen); }
+.visor { position: sticky; top: 6rem; align-self: start; height: calc(100vh - 8rem); margin-block: 2rem; overflow: hidden; }
+.foto { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s ease, transform .9s ease; }
+.foto.activa { opacity: 1; transform: none; }
+.plato { display: block; width: 100%; height: 100%; }
+.platos { list-style: none; margin: 0; padding: 0; }
+.platos li { display: flex; flex-direction: column; justify-content: center; min-height: 85vh; opacity: .8; transition: opacity .3s; }
+.platos li.activo { opacity: 1; }
+.platos h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
+.platos h3 { font-size: .95rem; font-weight: 600; letter-spacing: 0; margin-top: 1.5rem; }
+.platos p { max-width: 28rem; }
+.porcion { color: var(--tierra); margin-top: .5rem; }
+.plato-precio { border-top: 1px solid var(--corteza); padding-top: 1rem; margin-top: 1.75rem; font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+.menu-aviso { margin: 0; padding: 2rem var(--margen) 4rem; color: var(--gris); }
+.foto-movil { display: none; }
+
+@media (max-width: 1000px) {
+  .accesos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .barra { flex-wrap: wrap; row-gap: .5rem; }
+  .barra nav { order: 3; width: 100%; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .vinos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .portada { grid-template-columns: 1fr; }
-  .portada-texto { min-height: 65vh; }
-  .vino { grid-template-columns: 1fr; gap: .35rem; }
-  .visitas li { grid-template-columns: 1fr; gap: .25rem; }
-  .reserva form { grid-template-columns: 1fr; }
+  .barra { flex-wrap: wrap; row-gap: .5rem; }
+  .barra nav { order: 3; width: 100%; }
+  .portada-texto, .reserva, .visitas ol, form { grid-template-columns: minmax(0, 1fr); }
+  .portada-texto { padding-top: 3rem; }
+  .catalogo, .visitas, .reserva { padding-block: 4rem; }
+  .reserva { gap: 2.5rem; }
+  section { scroll-margin-top: 7rem; }
+  .barra nav { gap: .25rem 1.25rem; flex-wrap: wrap; font-size: .95rem; }
+  .accesos, .hitos li, .ubicacion, .pie-columnas { grid-template-columns: minmax(0, 1fr); }
+  .hitos li { gap: .75rem; }
+  .menu-encabezado { padding-top: 3.5rem; }
+  .recorrido { grid-template-columns: minmax(0, 1fr); }
+  .visor { display: none; }
+  .foto-movil { display: block; aspect-ratio: 1; margin-bottom: 1.5rem; }
+  .platos li { min-height: 0; padding: 2rem 0; opacity: 1; }
+  .pagina { padding-block: 3.5rem; }
+}
+@media (max-width: 480px) {
+  .vinos { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .foto, .platos li { transition: none; }
+  .foto { transform: none; }
   :root { scroll-behavior: auto; }
-  .finca-corriente { animation: none; }
 }
