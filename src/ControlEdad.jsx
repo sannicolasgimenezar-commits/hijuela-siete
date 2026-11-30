@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import SelectorIdioma from './SelectorIdioma.jsx'
+import Foto from './Foto.jsx'
 
 // Mientras no se confirme, App no dibuja el resto del sitio.
 export default function ControlEdad({ t, idioma, alCambiarIdioma, alConfirmar }) {
@@ -11,6 +12,7 @@ export default function ControlEdad({ t, idioma, alCambiarIdioma, alConfirmar })
 
   return (
     <main className="edad">
+      <Foto nombre="finca" alt="" prioridad className="edad-fondo" />
       <SelectorIdioma idioma={idioma} alCambiar={alCambiarIdioma} etiqueta={t.idioma} />
       <div className="edad-caja">
         <p className="marca">Hijuela Siete</p>
@@ -27,7 +29,7 @@ export default function ControlEdad({ t, idioma, alCambiarIdioma, alConfirmar })
           </>
         )}
       </div>
-      <p className="edad-legal">{t.pie.legal}<br />{t.pie.ficticio}</p>
+      <p className="edad-legal">{t.pie.legal}<br />{t.pie.ficticio} {t.pie.imagenes}</p>
     </main>
   )
 }

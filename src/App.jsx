@@ -8,6 +8,7 @@ import Vinos from './Vinos.jsx'
 import Visitas from './Visitas.jsx'
 import Reserva from './Reserva.jsx'
 import SelectorIdioma from './SelectorIdioma.jsx'
+import Encabezado from './Encabezado.jsx'
 import { visitas } from './datos.js'
 import { textos } from './textos.js'
 import { elegirIdioma, guardarIdioma, leerIdioma } from './idioma.js'
@@ -19,6 +20,7 @@ export default function App() {
   const [mayor, setMayor] = useState(yaConfirmo)
   const [turno, setTurno] = useState(visitas[0].id)
   const [idioma, setIdioma] = useState(() => elegirIdioma(leerIdioma(), navigator.languages))
+  const [navAbierta, setNavAbierta] = useState(false)
   const principal = useRef(null)
   const rutaAnterior = useRef(ruta)
   const t = textos[idioma]
@@ -30,10 +32,18 @@ export default function App() {
     document.querySelector('meta[name="description"]').content = t.descripcion
   }, [t, ruta])
 
+  // El menú del celular se cierra con Escape.
+  useEffect(() => {
+    const cerrar = (evento) => evento.key === 'Escape' && setNavAbierta(false)
+    window.addEventListener('keydown', cerrar)
+    return () => window.removeEventListener('keydown', cerrar)
+  }, [])
+
   // Al cambiar de página: volver arriba y mover el foco al contenido nuevo.
   useEffect(() => {
     if (rutaAnterior.current === ruta) return
     rutaAnterior.current = ruta
+    setNavAbierta(false)
     window.scrollTo({ top: 0, behavior: 'instant' })
     principal.current?.focus({ preventScroll: true })
   }, [ruta])
@@ -62,8 +72,12 @@ export default function App() {
       <button type="button" className="saltar" onClick={() => principal.current.focus()}>{t.saltar}</button>
       <header className="barra">
         <a className="marca" href={enlace('inicio')}>Hijuela Siete</a>
-        <nav aria-label={t.nav.etiqueta}>{menu}</nav>
+        <nav id="navegacion" className={navAbierta ? 'abierta' : undefined} aria-label={t.nav.etiqueta} onClick={() => setNavAbierta(false)}>{menu}</nav>
         <SelectorIdioma idioma={idioma} alCambiar={cambiarIdioma} etiqueta={t.idioma} />
+        <a className="boton reservar-barra" href={enlace('visitas')}>{t.reservar}</a>
+        <button type="button" className="hamburguesa" aria-label={t.navegacion} aria-expanded={navAbierta} aria-controls="navegacion" onClick={() => setNavAbierta(!navAbierta)}>
+          <span /><span /><span />
+        </button>
       </header>
       <main ref={principal} tabIndex={-1}>
         {ruta === 'inicio' && <Inicio t={t} />}
@@ -72,7 +86,8 @@ export default function App() {
         {ruta === 'menu' && <Menu t={t} />}
         {ruta === 'visitas' && (
           <>
-            <Visitas t={t} alElegirTurno={setTurno} />
+            <Encabezado foto="mesa" alt={t.fotos.mesa} titulo={t.visitas.titulo} bajada={t.visitas.horario} />
+            <Visitas t={t} turno={turno} alElegirTurno={setTurno} />
             <Reserva t={t} turno={turno} alElegirTurno={setTurno} />
           </>
         )}
@@ -85,8 +100,12 @@ export default function App() {
           <p>{t.ubicacion.direccion}<br />{t.ubicacion.horario}</p>
         </div>
         <p>{t.pie.ficticio}</p>
+        <p>{t.pie.imagenes}</p>
         <p>{t.pie.legal}</p>
       </footer>
+      {ruta !== 'visitas' && (
+        <a className="boton reservar-fijo" href={enlace('visitas')}>{t.portada.boton}</a>
+      )}
     </>
   )
 }

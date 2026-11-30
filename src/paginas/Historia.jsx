@@ -1,11 +1,10 @@
-import Finca from '../Finca.jsx'
+import Encabezado from '../Encabezado.jsx'
 
 export default function Historia({ t }) {
   return (
     <>
-      <div className="pagina">
-        <h1>{t.historia.titulo}</h1>
-        <p className="bajada">{t.historia.bajada}</p>
+      <Encabezado foto="compuerta" alt={t.fotos.compuerta} titulo={t.historia.titulo} bajada={t.historia.bajada} />
+      <div className="bloque">
         <ol className="hitos">
           {t.historia.hitos.map((hito) => (
             <li key={hito.anio}>
@@ -18,7 +17,6 @@ export default function Historia({ t }) {
           ))}
         </ol>
       </div>
-      <Finca />
     </>
   )
 }

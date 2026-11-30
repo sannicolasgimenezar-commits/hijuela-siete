@@ -6,10 +6,12 @@ Landing de práctica para una bodega **ficticia** de Mendoza. La bodega, los vin
 
 ## Qué hace
 
-- Menú con ilustraciones propias que cambian al hacer scroll (`IntersectionObserver`), ingredientes, precios y maridaje.
+- Menú con fotos que cambian al hacer scroll (`IntersectionObserver`), ingredientes, precios y maridaje.
 - Seis páginas (inicio, historia, vinos, menú, visitas y ubicación) con navegación por hash, sin librerías.
 - Control de mayoría de edad al ingresar. Es una declaración de la persona, no una verificación.
 - Mapa ilustrativo dibujado en SVG.
+- Fotos en WebP con dos tamaños (`srcset`) y carga diferida.
+- Las fotos fueron creadas con inteligencia artificial.
 - Contenido en español, inglés y portugués. Recuerda el idioma elegido y, la primera vez, usa el del navegador.
 - Catálogo de vinos con filtro por tipo.
 - Visitas con selección directa hacia el formulario.

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { vinos } from './datos.js'
 import { pesos } from './formato.js'
+import Foto from './Foto.jsx'
+import { enlace } from './rutas.js'
 
 const filtros = ['todos', ...new Set(vinos.map((vino) => vino.tipo))]
 
@@ -10,7 +12,7 @@ export default function Vinos({ t }) {
   const visibles = filtro === 'todos' ? vinos : vinos.filter((vino) => vino.tipo === filtro)
 
   return (
-    <section id="vinos" className="catalogo">
+    <section id="vinos" className="bloque">
       <div className="encabezado">
         <h1>{t.vinos.titulo}</h1>
         <div className="filtros" role="group" aria-label={t.vinos.filtro}>
@@ -21,13 +23,15 @@ export default function Vinos({ t }) {
           ))}
         </div>
       </div>
-      <ul className="vinos" aria-live="polite">
+      <ul className="tarjetas" aria-live="polite">
         {visibles.map((vino) => (
-          <li key={vino.id} className="vino">
+          <li key={vino.id} className="tarjeta">
+            <div className="marco"><Foto nombre={vino.tipo} alt={t.fotos[vino.tipo]} sizes="(max-width: 760px) 100vw, 33vw" /></div>
             <h2>{vino.nombre}</h2>
             <p className="cepa">{vino.cepa} {vino.anio}</p>
             <p className="suave">{t.vinos.notas[vino.id]}</p>
-            <span className="precio">{pesos(vino.precio, t.locale)}</span>
+            <p className="precio">{pesos(vino.precio, t.locale)}</p>
+            <a className="mas" href={enlace('visitas')}>{t.vinos.probar}</a>
           </li>
         ))}
       </ul>

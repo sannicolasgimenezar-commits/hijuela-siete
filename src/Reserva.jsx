@@ -23,6 +23,8 @@ export default function Reserva({ t, turno, alElegirTurno }) {
 
   const textos = t.reserva
   const visita = visitas.find((v) => v.id === turno)
+  const cantidad = Number(datos.personas)
+  const total = Number.isInteger(cantidad) && cantidad >= 1 && cantidad <= MAXIMO_PERSONAS ? visita.precio * cantidad : 0
   const manana = new Date()
   manana.setDate(manana.getDate() + 1)
   const elegida = confirmada && visitas.find((v) => v.id === confirmada.turno)
@@ -64,6 +66,9 @@ export default function Reserva({ t, turno, alElegirTurno }) {
           <h3>{t.visitas.lista[visita.id].nombre}</h3>
           <p>{t.visitas.lista[visita.id].detalle}</p>
           <p>{pesos(visita.precio, t.locale)} {t.visitas.porPersona}</p>
+          {total > 0 && (
+            <p className="total">{textos.totalEstimado} <strong>{pesos(total, t.locale)}</strong></p>
+          )}
         </div>
       </div>
       <div className="reserva-formulario">

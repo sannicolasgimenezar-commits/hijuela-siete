@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Ilustracion from '../Plato.jsx'
+import Foto from '../Foto.jsx'
 import { platos, vinos } from '../datos.js'
 import { pesos } from '../formato.js'
 
@@ -38,9 +38,10 @@ export default function Menu({ t }) {
         <div className="visor" aria-hidden="true">
           {platos.map((plato, i) => (
             <div key={plato.id} className={i === activo ? 'foto activa' : 'foto'}>
-              <Ilustracion id={plato.id} />
+              <Foto nombre={plato.id} alt="" sizes="50vw" />
             </div>
           ))}
+          <p className="contador">{activo + 1} / {platos.length}</p>
         </div>
         <ol className="platos" ref={lista}>
           {platos.map((plato, i) => {
@@ -49,7 +50,7 @@ export default function Menu({ t }) {
             return (
               <li key={plato.id} data-indice={i} className={i === activo ? 'activo' : undefined}>
                 {/* En el celular, cada plato lleva su imagen arriba. */}
-                <div className="foto-movil"><Ilustracion id={plato.id} /></div>
+                <div className="foto-movil"><Foto nombre={plato.id} alt={t.fotos[plato.id]} sizes="100vw" /></div>
                 <h2>{textos.nombre}</h2>
                 <p className="porcion">{textos.porcion}</p>
                 <h3>{t.menu.ingredientes}</h3>
