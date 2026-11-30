@@ -1,0 +1,77 @@
+:root {
+  --hoja: #1e3b2f;
+  --piedra: #e8ebe5;
+  --uva: #4b1f4f;
+  --agua: #5fb3bd;
+  --sol: #d6a11e;
+  font-family: 'Karla Variable', sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--hoja);
+  background: var(--piedra);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { font-family: 'Young Serif', serif; font-weight: 400; line-height: 1.15; margin: 0 0 .5rem; }
+h1 { font-size: clamp(3rem, 9vw, 6rem); }
+h2 { font-size: clamp(2rem, 5vw, 3rem); }
+h3 { font-size: 1.35rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+
+.portada { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; }
+.portada-texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2rem clamp(1.25rem, 5vw, 4rem); }
+.portada-texto p { max-width: 26rem; font-size: 1.25rem; }
+nav { display: flex; gap: 1.25rem; margin-bottom: auto; }
+.portada-texto h1 { margin-top: auto; }
+.portada-texto .boton { margin-bottom: auto; }
+
+.finca { width: 100%; height: 100%; min-height: 20rem; }
+.finca-suelo { fill: var(--hoja); }
+.finca-hilera { stroke: #6f8f4e; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 2 19; }
+.finca-borde, .finca-agua, .finca-corriente { fill: none; }
+.finca-borde { stroke: var(--piedra); stroke-width: 34; }
+.finca-agua { stroke: var(--agua); stroke-width: 24; }
+.finca-corriente { stroke: #fff; stroke-width: 3; stroke-dasharray: 24 56; opacity: .65; animation: correr 4s linear infinite; }
+@keyframes correr { to { stroke-dashoffset: -80; } }
+
+.boton { display: inline-block; border: 0; border-radius: 999px; background: var(--uva); color: #fff; font: inherit; font-weight: 700; text-decoration: none; padding: .8rem 1.5rem; cursor: pointer; }
+.seccion { padding: 4.5rem max(1.25rem, calc((100% - 64rem) / 2)); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 2rem; }
+.filtros button { font: inherit; border: 2px solid var(--hoja); background: none; color: inherit; border-radius: 999px; padding: .35rem 1.1rem; cursor: pointer; }
+.filtros button[aria-pressed='true'] { background: var(--hoja); color: var(--piedra); }
+.vinos { list-style: none; margin: 0; padding: 0; }
+.vino { display: grid; grid-template-columns: minmax(0, 14rem) 1fr auto; gap: 1.5rem; align-items: baseline; padding: 1.25rem 0 1.25rem 1.25rem; border-left: .6rem solid var(--uva); margin-bottom: .75rem; }
+.vino.blanco { border-color: var(--sol); }
+.vino.rosado { border-color: #d77486; }
+.vino h3, .vino p { margin: 0; }
+
+.visitas { background: var(--hoja); color: var(--piedra); }
+.visitas ol { list-style: none; padding: 0; margin: 2rem 0 0; }
+.visitas li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-bottom: 2rem; }
+.visitas time { font-family: 'Young Serif', serif; font-size: 2rem; color: var(--agua); line-height: 1.2; }
+.visitas p { margin: 0 0 .25rem; }
+
+.reserva form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 40rem; margin-top: 1.5rem; }
+.reserva .campo:first-child, .reserva form .boton { grid-column: 1 / -1; }
+.reserva form .boton { justify-self: start; }
+.campo label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.campo input, .campo select { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #7d8c84; border-radius: .4rem; padding: .65rem .75rem; }
+.campo input[aria-invalid='true'] { border: 2px solid #a32424; }
+.error { color: #a32424; margin: .25rem 0 0; font-size: .95rem; }
+.confirmacion { max-width: 40rem; background: #fff; border-left: .6rem solid var(--agua); padding: 1rem 1.25rem; }
+footer { background: var(--uva); color: #fff; padding: 2rem max(1.25rem, calc((100% - 64rem) / 2)); }
+
+@media (max-width: 760px) {
+  .portada { grid-template-columns: 1fr; }
+  .portada-texto { min-height: 65vh; }
+  .vino { grid-template-columns: 1fr; gap: .35rem; }
+  .visitas li { grid-template-columns: 1fr; gap: .25rem; }
+  .reserva form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  .finca-corriente { animation: none; }
+}
